@@ -197,6 +197,50 @@ display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opa
 .toast span{background:var(--navy);color:var(--bg);font-weight:800;font-size:14px;
 padding:11px 22px;border-radius:999px;box-shadow:var(--shadow)}
 html[data-theme="dark"] .toast span{background:var(--lime);color:#17301f}
+
+/* ---------- Recruiter view + CV ---------- */
+.action-bar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+.action-card{display:flex;align-items:center;gap:14px;min-height:82px;padding:16px 18px;border-radius:var(--radius);
+box-shadow:var(--shadow);min-width:0;transition:transform .15s,border-color .15s}
+.action-card:hover{transform:translateY(-2px)}
+.action-card .ic{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:50%}
+.action-card .ic svg{width:26px;height:26px}
+.action-card strong{display:block;font-size:clamp(17px,2.4vw,21px);line-height:1.35}
+.action-card span.desc{display:block;font-size:13.5px;margin-top:2px;line-height:1.5}
+.recruiter-entry{background:linear-gradient(135deg,#0a2a3d,#00786d);color:#fff;border:2px solid var(--lime)}
+.recruiter-entry .ic{background:var(--lime);color:#17301f}
+.recruiter-entry span.desc{color:#dff0ee}
+.cv-entry{background:var(--surface);color:var(--navy);border:2px solid var(--teal2)}
+.cv-entry .ic{background:var(--teal);color:#fff}
+.cv-entry span.desc{color:var(--muted)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:999px;
+background:var(--surface);border:1px solid var(--line);color:var(--teal2);font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+.back-btn svg{width:19px;height:19px}
+html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
+.story-lead{background:linear-gradient(135deg,#0a2a3d,#00786d);color:#fff;border:0;margin-top:14px}
+.story-lead h2{font-size:clamp(28px,4.6vw,42px);line-height:1.25;color:#fff}
+.story-lead .role{font-size:clamp(16px,2.4vw,21px);font-weight:800;color:var(--lime);margin-top:6px}
+.story-lead .kicker{color:var(--lime)}
+.story-lead p.lead{color:#e6f3f1;max-width:72ch;margin-top:12px;font-size:16.5px}
+.story-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.story-sec{margin-top:26px}
+.story-sec .card p{color:var(--muted)}
+.story-sec .card p+p{margin-top:10px}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.story-grid .card{min-width:0}
+.story-grid h3{font-size:17px;color:var(--navy);margin-bottom:6px}
+.story-list{display:grid;gap:10px}
+.story-list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px}
+.story-list li::before{content:"✓";flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;
+background:var(--surface2);border:1px solid var(--line);color:var(--teal2);font-weight:900;font-size:13px;margin-top:2px}
+.story-list b{color:var(--navy)}
+.story-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.story-foot .cta-lime{border:1px solid var(--teal2)}
+@media(max-width:900px){
+.action-bar{grid-template-columns:minmax(0,1fr)}
+.story-grid{grid-template-columns:minmax(0,1fr)}
+.story-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* ---------- Mobile ---------- */
 @media(max-width:900px){
 .sidebar{display:none}
@@ -226,7 +270,7 @@ border-radius:12px;padding:6px 2px;min-width:0}
 @media(max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{flex:1;justify-content:center}}
 /* ---------- Print: show every tab ---------- */
 @media print{
-.sidebar,.bottomnav,.topbar,.filters,.cta-row,.toast{display:none!important}
+.sidebar,.bottomnav,.topbar,.filters,.cta-row,.toast,.action-bar,.back-btn,#panel-recruiter{display:none!important}
 .main{margin:0;padding:0}
 .panel{display:block!important;page-break-before:always;animation:none}
 .panel:first-of-type{page-break-before:auto}
@@ -275,6 +319,19 @@ a{color:#000}
 
 <!-- ================= DASHBOARD ================= -->
 <section class="panel" id="panel-dashboard" role="tabpanel">
+  <div class="action-bar">
+    <a class="action-card recruiter-entry" href="#recruiter" data-goto="recruiter">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12l9 2 9-2"/></svg></span>
+      <span><strong data-ar="عرض مسؤول التوظيف" data-en="Recruiter View">عرض مسؤول التوظيف</strong>
+      <span class="desc" data-ar="قصة مهنية شاملة: نقاط القوة والمشاريع والاعتمادات والتواصل في صفحة واحدة" data-en="The complete professional story: strengths, projects, approvals and contact on one page">قصة مهنية شاملة: نقاط القوة والمشاريع والاعتمادات والتواصل في صفحة واحدة</span></span>
+    </a>
+    <a class="action-card cv-entry" href="https://drive.google.com/uc?export=download&amp;id=1K2GvgyPHiKG9fZsBybgiJax43HzMP7ug" target="_blank" rel="noopener noreferrer">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg></span>
+      <span><strong data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</strong>
+      <span class="desc" data-ar="النسخة العامة المعتمدة من السيرة الذاتية" data-en="The approved general version of the CV">النسخة العامة المعتمدة من السيرة الذاتية</span></span>
+    </a>
+  </div>
+
   <div class="card hero">
     <div>
       <span class="loc" data-ar="📍 القصيم، المملكة العربية السعودية" data-en="📍 Al Qassim, Saudi Arabia">📍 القصيم، المملكة العربية السعودية</span>
@@ -352,6 +409,141 @@ a{color:#000}
         </ul>
       </div>
       <p class="note" data-ar="⚠️ التوزيع توضيحي لعرض تركيز الخبرة، وليس بيانات إحصائية رسمية." data-en="⚠️ This distribution is illustrative, showing experience focus — not official statistics.">⚠️ التوزيع توضيحي لعرض تركيز الخبرة، وليس بيانات إحصائية رسمية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECRUITER VIEW ================= -->
+<section class="panel" id="panel-recruiter" role="tabpanel">
+  <a class="back-btn" href="#dashboard" data-goto="dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+    <span data-ar="رجوع إلى لوحة المتابعة" data-en="Back to Dashboard">رجوع إلى لوحة المتابعة</span></a>
+
+  <div class="card story-lead">
+    <p class="kicker" data-ar="عرض مسؤول التوظيف" data-en="Recruiter View">عرض مسؤول التوظيف</p>
+    <h2 data-ar="م- محمد النمروطي" data-en="Mohamed Al-Namroty">م- محمد النمروطي</h2>
+    <p class="role" data-ar="مهندس أول مدني - مدير مشروع" data-en="Senior Civil Engineer - Project Manager">مهندس أول مدني - مدير مشروع</p>
+    <p class="lead" data-ar="مهندس مدني بخبرة تتجاوز 9 سنوات في مشاريع المياه والصرف الصحي والبنية التحتية والطرق، يعمل حاليًا مدير مشروع لدى شركة ماكسون للمقاولات في القصيم بالمملكة العربية السعودية منذ فبراير 2025. أدير تنفيذ المشاريع من التخطيط ومراجعة الكميات إلى الإشراف الميداني والتسليم، وأتابع اعتماد المواد والمعدات، وأنسّق أعمال المقاولين من الباطن مع المالك والاستشاري."
+       data-en="A civil engineer with over 9 years of experience in water, wastewater, infrastructure and road projects, currently working as Project Manager at Maxon Contracting in Al Qassim, Saudi Arabia, since February 2025. I lead project delivery from planning and quantity review to field supervision and handover, follow up material and equipment approvals, and coordinate subcontractors with the owner and consultant.">مهندس مدني بخبرة تتجاوز 9 سنوات في مشاريع المياه والصرف الصحي والبنية التحتية والطرق، يعمل حاليًا مدير مشروع لدى شركة ماكسون للمقاولات في القصيم بالمملكة العربية السعودية منذ فبراير 2025. أدير تنفيذ المشاريع من التخطيط ومراجعة الكميات إلى الإشراف الميداني والتسليم، وأتابع اعتماد المواد والمعدات، وأنسّق أعمال المقاولين من الباطن مع المالك والاستشاري.</p>
+    <div class="cta-row">
+      <a class="cta cta-lime" href="https://drive.google.com/uc?export=download&amp;id=1K2GvgyPHiKG9fZsBybgiJax43HzMP7ug" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+        <span data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</span></a>
+      <a class="cta cta-ghost" href="https://wa.me/966563906521" target="_blank" rel="noopener noreferrer">
+        <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span></a>
+    </div>
+  </div>
+
+  <div class="story-stats">
+    <div class="kpi"><div class="num">9+</div><div class="lbl" data-ar="سنوات خبرة" data-en="Years of Experience">سنوات خبرة</div></div>
+    <div class="kpi"><div class="num">3</div><div class="lbl" data-ar="اعتمادات مشاريع NWC" data-en="NWC Project Approvals">اعتمادات مشاريع NWC</div></div>
+    <div class="kpi"><div class="num">2</div><div class="lbl" data-ar="اعتماد مدير مشروع" data-en="Project Manager Approvals">اعتماد مدير مشروع</div></div>
+    <div class="kpi"><div class="num">4</div><div class="lbl" data-ar="جهات عمل" data-en="Employers">جهات عمل</div></div>
+  </div>
+
+  <div class="story-sec">
+    <p class="kicker" data-ar="المسار المهني" data-en="Career Path">المسار المهني</p>
+    <h2 class="title" data-ar="القصة المهنية" data-en="Professional Story">القصة المهنية</h2>
+    <div class="card">
+      <p data-ar="بدأت مسيرتي بعد حصولي على بكالوريوس الهندسة المدنية من المعهد العالي للهندسة ببلبيس عام 2017، ثم عملت مهندس موقع في مشاريع الطرق لدى الهيئة الهندسية للقوات المسلحة في مصر من مارس 2018 إلى فبراير 2019، حيث نفذت أعمال توسعة الطرق والرصف وتصريف السيول، ومنها توسعة طريق الإسماعيلية إلى بورسعيد بطول 60 كم إلى أربع حارات مع فصل اتجاهَي السير."
+         data-en="My career began after earning a Bachelor's in Civil Engineering from the Higher Institute of Engineering, Belbeis, in 2017. I then worked as a Site Engineer on road projects with the Armed Forces Engineering Authority in Egypt from March 2018 to February 2019, delivering road widening, paving and stormwater drainage works, including the phased expansion of the 60 km Ismailia–Port Said road to four lanes with separated traffic directions.">بدأت مسيرتي بعد حصولي على بكالوريوس الهندسة المدنية من المعهد العالي للهندسة ببلبيس عام 2017، ثم عملت مهندس موقع في مشاريع الطرق لدى الهيئة الهندسية للقوات المسلحة في مصر من مارس 2018 إلى فبراير 2019، حيث نفذت أعمال توسعة الطرق والرصف وتصريف السيول، ومنها توسعة طريق الإسماعيلية إلى بورسعيد بطول 60 كم إلى أربع حارات مع فصل اتجاهَي السير.</p>
+      <p data-ar="بعد ذلك انتقلت إلى قطاع المياه والصرف الصحي مع الهدي النبوي للمقاولات والتشييد في الشرقية بمصر من مارس 2019 إلى نوفمبر 2020، وتدرجت من مدير موقع إلى مدير مكتب فني ونائب مدير مشروع، فجمعت بين تنفيذ شبكات الصرف ومحطات الرفع وخطوط الطرد، ومراجعة الكميات والمستخلصات وتحليل تكاليف العطاءات. ثم توليت منصب مدير مشروع لدى كير للمقاولات والصيانة (CCM) من ديسمبر 2020 إلى يناير 2025، حيث أدرت تنفيذ مشاريع مياه الشرب والصرف، ونسّقت الفرق، وراجعت المستخلصات والتقارير للاستشاري."
+         data-en="I then moved into the water and wastewater sector with Al Hady Al Nabawi Contracting in Sharqia, Egypt, from March 2019 to November 2020, progressing from Site Manager to Technical Office Manager and Deputy Project Manager — combining delivery of sewer networks, lifting stations and force mains with reviewing quantities and payment certificates and analysing tender costs. Next, I served as Project Manager at Care Contracting &amp; Maintenance (CCM) from December 2020 to January 2025, leading delivery of drinking-water and wastewater projects, coordinating teams, and reviewing payment certificates and consultant reports.">بعد ذلك انتقلت إلى قطاع المياه والصرف الصحي مع الهدي النبوي للمقاولات والتشييد في الشرقية بمصر من مارس 2019 إلى نوفمبر 2020، وتدرجت من مدير موقع إلى مدير مكتب فني ونائب مدير مشروع، فجمعت بين تنفيذ شبكات الصرف ومحطات الرفع وخطوط الطرد، ومراجعة الكميات والمستخلصات وتحليل تكاليف العطاءات. ثم توليت منصب مدير مشروع لدى كير للمقاولات والصيانة (CCM) من ديسمبر 2020 إلى يناير 2025، حيث أدرت تنفيذ مشاريع مياه الشرب والصرف، ونسّقت الفرق، وراجعت المستخلصات والتقارير للاستشاري.</p>
+      <p data-ar="ومنذ فبراير 2025 أعمل مدير مشروع لدى شركة ماكسون للمقاولات في القصيم بالمملكة العربية السعودية، حيث أشرف على مشاريع شبكات المياه والصرف الصحي، وأتابع اعتمادات المواد والمعدات والجودة وأداء المقاولين. وبالتوازي مع عملي، أتابع دراسة ماجستير الهندسة البيئية والصحية في جامعة الزقازيق."
+         data-en="Since February 2025, I have been working as Project Manager at Maxon Contracting in Al Qassim, Saudi Arabia, supervising water and wastewater network projects and following up material and equipment approvals, quality and contractor performance. Alongside my work, I am pursuing a Master's in Environmental &amp; Sanitary Engineering at Zagazig University.">ومنذ فبراير 2025 أعمل مدير مشروع لدى شركة ماكسون للمقاولات في القصيم بالمملكة العربية السعودية، حيث أشرف على مشاريع شبكات المياه والصرف الصحي، وأتابع اعتمادات المواد والمعدات والجودة وأداء المقاولين. وبالتوازي مع عملي، أتابع دراسة ماجستير الهندسة البيئية والصحية في جامعة الزقازيق.</p>
+    </div>
+  </div>
+
+  <div class="story-sec">
+    <p class="kicker" data-ar="التخصصات والأدوات" data-en="Specialisations &amp; Tools">التخصصات والأدوات</p>
+    <h2 class="title" data-ar="نقاط القوة" data-en="Strengths">نقاط القوة</h2>
+    <div class="story-grid">
+      <div class="card"><h3 data-ar="💧 المياه والصرف الصحي" data-en="💧 Water &amp; Wastewater">💧 المياه والصرف الصحي</h3>
+        <p data-ar="شبكات مياه الشرب والصرف، خطوط الطرد، محطات الرفع والمعالجة، والخزانات." data-en="Drinking-water and sewer networks, force mains, lifting and treatment plants, and reservoirs.">شبكات مياه الشرب والصرف، خطوط الطرد، محطات الرفع والمعالجة، والخزانات.</p></div>
+      <div class="card"><h3 data-ar="🧭 قيادة تنفيذ المشروع" data-en="🧭 Project Delivery Leadership">🧭 قيادة تنفيذ المشروع</h3>
+        <p data-ar="التخطيط والجدولة ومراقبة التكلفة والتقدم، وتنسيق المقاولين من الباطن والتقارير للمالك والاستشاري." data-en="Planning, scheduling, cost and progress control, subcontractor coordination, and reporting to owner and consultant.">التخطيط والجدولة ومراقبة التكلفة والتقدم، وتنسيق المقاولين من الباطن والتقارير للمالك والاستشاري.</p></div>
+      <div class="card"><h3 data-ar="✅ الجودة والمكتب الفني" data-en="✅ Quality &amp; Technical Office">✅ الجودة والمكتب الفني</h3>
+        <p data-ar="حصر الكميات وجداولها، مراجعة المستخلصات واعتماد المواد والمعدات، ومتابعة جودة التنفيذ." data-en="Quantity take-off and BOQs, reviewing payment certificates, material and equipment approvals, and execution quality follow-up.">حصر الكميات وجداولها، مراجعة المستخلصات واعتماد المواد والمعدات، ومتابعة جودة التنفيذ.</p></div>
+      <div class="card"><h3 data-ar="🏗️ التنفيذ المدني والطرق" data-en="🏗️ Civil Works &amp; Roads">🏗️ التنفيذ المدني والطرق</h3>
+        <p data-ar="أعمال الحفر والخرسانة المسلحة، تنفيذ الطرق والتوسعات، وتصريف السيول." data-en="Excavation and reinforced concrete works, road construction and expansions, and stormwater drainage.">أعمال الحفر والخرسانة المسلحة، تنفيذ الطرق والتوسعات، وتصريف السيول.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="color:var(--navy)" data-ar="🛠️ البرامج الهندسية" data-en="🛠️ Engineering Software">🛠️ البرامج الهندسية</h3>
+      <ul class="tools"><li dir="ltr">Primavera P6</li><li dir="ltr">MS Project</li><li dir="ltr">AutoCAD 2D</li><li dir="ltr">Power BI</li></ul>
+    </div>
+  </div>
+
+  <div class="story-sec">
+    <p class="kicker" data-ar="أعمال مختارة" data-en="Selected Works">أعمال مختارة</p>
+    <h2 class="title" data-ar="المشاريع" data-en="Projects">المشاريع</h2>
+    <div class="projects">
+      <article class="card project">
+        <span class="tag" data-ar="الطرق · 60 كم" data-en="Roads · 60 km">الطرق · 60 كم</span>
+        <h3 data-ar="توسعة طريق الإسماعيلية إلى بورسعيد" data-en="Ismailia–Port Said Road Expansion">توسعة طريق الإسماعيلية إلى بورسعيد</h3>
+        <p data-ar="توسعة مرحلية لطريق بطول 60 كم إلى أربع حارات، مع فصل اتجاهَي السير." data-en="Phased expansion of a 60 km road to four lanes, with separated traffic directions.">توسعة مرحلية لطريق بطول 60 كم إلى أربع حارات، مع فصل اتجاهَي السير.</p>
+      </article>
+      <article class="card project">
+        <span class="tag" data-ar="الصرف الصحي" data-en="Wastewater">الصرف الصحي</span>
+        <h3 data-ar="الصرف الصحي لقرية كفر العزازي" data-en="Kafr Al-Azazi Village Wastewater">الصرف الصحي لقرية كفر العزازي</h3>
+        <p data-ar="إدارة أعمال الموقع لشبكة الصرف وخط الطرد ومحطة الرفع في الشرقية." data-en="Site management for the sewer network, force main and lifting station in Sharqia.">إدارة أعمال الموقع لشبكة الصرف وخط الطرد ومحطة الرفع في الشرقية.</p>
+      </article>
+      <article class="card project">
+        <span class="tag" data-ar="مياه الشرب" data-en="Drinking Water">مياه الشرب</span>
+        <h3 data-ar="خط المياه الخام ومأخذ محطة البكارشة" data-en="Raw Water Line &amp; Al-Bakarsha Plant Intake">خط المياه الخام ومأخذ محطة البكارشة</h3>
+        <p data-ar="الإشراف الميداني على تنفيذ خط المياه والمأخذ وفق الرسومات المعتمدة." data-en="Field supervision of the water line and intake construction per approved drawings.">الإشراف الميداني على تنفيذ خط المياه والمأخذ وفق الرسومات المعتمدة.</p>
+      </article>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="color:var(--navy);margin-bottom:12px" data-ar="مشاريع معتمدة لدى شركة المياه الوطنية (NWC)" data-en="Projects Approved with the National Water Company (NWC)">مشاريع معتمدة لدى شركة المياه الوطنية (NWC)</h3>
+      <ul class="story-list">
+        <li><span><b data-ar="مدير مشروع" data-en="Project Manager">مدير مشروع</b> — <span data-ar="التشغيل الآلي لشبكة مياه محافظات القصيم، المرحلة الأولى · 2026" data-en="Automation of Al Qassim Governorates Water Network, Phase 1 · 2026">التشغيل الآلي لشبكة مياه محافظات القصيم، المرحلة الأولى · 2026</span></span></li>
+        <li><span><b data-ar="مدير مشروع" data-en="Project Manager">مدير مشروع</b> — <span data-ar="منظومة الحماية من الطرق المائي لخطوط آبار المخرم وأم حزم · 2025" data-en="Water Hammer Protection System for Al-Makhram &amp; Umm Hazm Well Lines · 2025">منظومة الحماية من الطرق المائي لخطوط آبار المخرم وأم حزم · 2025</span></span></li>
+        <li><span><b data-ar="مهندس جودة" data-en="Quality Engineer">مهندس جودة</b> — <span data-ar="استبدال خطوط المياه في حفر الباطن، المرحلة الأولى · 2026" data-en="Water Lines Replacement in Hafr Al-Batin, Phase 1 · 2026">استبدال خطوط المياه في حفر الباطن، المرحلة الأولى · 2026</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="story-sec">
+    <p class="kicker" data-ar="الدراسة والاعتماد المهني" data-en="Education &amp; Professional Accreditation">الدراسة والاعتماد المهني</p>
+    <h2 class="title" data-ar="الاعتمادات والمؤهلات" data-en="Approvals &amp; Qualifications">الاعتمادات والمؤهلات</h2>
+    <div class="cert-row" style="margin-top:0">
+      <div class="cert"><b>PMP®</b><span data-ar="محترف إدارة مشروع معتمد" data-en="Project Manager Professional">محترف إدارة مشروع معتمد</span></div>
+      <div class="cert"><b>NWC</b><span data-ar="شركة المياه الوطنية — 3 اعتمادات" data-en="National Water Company — 3 Approvals">شركة المياه الوطنية — 3 اعتمادات</span></div>
+      <div class="cert"><b>SCE</b><span data-ar="الهيئة السعودية للمهندسين — 2024" data-en="Saudi Council of Engineers — 2024">الهيئة السعودية للمهندسين — 2024</span></div>
+    </div>
+    <div class="edu">
+      <div class="card"><h3 data-ar="🎓 بكالوريوس الهندسة المدنية" data-en="🎓 Bachelor's in Civil Engineering">🎓 بكالوريوس الهندسة المدنية</h3>
+        <p class="muted" data-ar="المعهد العالي للهندسة ببلبيس · 2017" data-en="Higher Institute of Engineering, Belbeis · 2017">المعهد العالي للهندسة ببلبيس · 2017</p></div>
+      <div class="card"><h3 data-ar="📚 ماجستير الهندسة البيئية والصحية" data-en="📚 Master's in Environmental &amp; Sanitary Engineering">📚 ماجستير الهندسة البيئية والصحية</h3>
+        <p class="muted" data-ar="جامعة الزقازيق · قيد الدراسة" data-en="Zagazig University · In progress">جامعة الزقازيق · قيد الدراسة</p></div>
+      <div class="card"><h3 data-ar="🏅 اعتماد مهني في الهندسة المدنية (SCE)" data-en="🏅 Professional Accreditation in Civil Engineering (SCE)">🏅 اعتماد مهني في الهندسة المدنية (SCE)</h3>
+        <p class="muted" data-ar="الهيئة السعودية للمهندسين · صدر في 2024" data-en="Saudi Council of Engineers · Issued 2024">الهيئة السعودية للمهندسين · صدر في 2024</p></div>
+    </div>
+    <p class="note" data-ar="الاعتمادات مرتبطة بكل مشروع، وتذكر الخطابات فترة تجربة مدتها ثلاثة أشهر." data-en="Approvals are project-specific; the letters mention a three-month probation period.">الاعتمادات مرتبطة بكل مشروع، وتذكر الخطابات فترة تجربة مدتها ثلاثة أشهر.</p>
+  </div>
+
+  <div class="story-sec">
+    <p class="kicker" data-ar="يسعدني تواصلكم" data-en="Get in Touch">يسعدني تواصلكم</p>
+    <h2 class="title" data-ar="تواصل" data-en="Contact">تواصل</h2>
+    <div class="contact-grid">
+      <a class="card contact" href="https://wa.me/966563906521" target="_blank" rel="noopener noreferrer">
+        <span class="ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span>
+        <div><h3 data-ar="واتساب" data-en="WhatsApp">واتساب</h3><p dir="ltr">+966563906521</p></div></a>
+      <a class="card contact" href="tel:+966563906521">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+        <div><h3 data-ar="الهاتف" data-en="Phone">الهاتف</h3><p dir="ltr">+966563906521</p></div></a>
+      <a class="card contact" href="mailto:mohamed.ahmed.namroty@gmail.com">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <div><h3 data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</h3><p dir="ltr">mohamed.ahmed.namroty@gmail.com</p></div></a>
+      <a class="card contact" href="https://www.linkedin.com/in/mohamed-a-al-namroty-pmp%C2%AE-80578b377" target="_blank" rel="noopener noreferrer">
+        <span class="ic" style="background:#0a66c2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span>
+        <div><h3>LinkedIn</h3><p data-ar="الملف المهني على LinkedIn" data-en="Professional profile on LinkedIn">الملف المهني على LinkedIn</p></div></a>
+    </div>
+    <div class="story-foot">
+      <a class="cta cta-lime" href="https://drive.google.com/uc?export=download&amp;id=1K2GvgyPHiKG9fZsBybgiJax43HzMP7ug" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+        <span data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</span></a>
+      <a class="back-btn" href="#dashboard" data-goto="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        <span data-ar="رجوع إلى لوحة المتابعة" data-en="Back to Dashboard">رجوع إلى لوحة المتابعة</span></a>
     </div>
   </div>
 </section>
@@ -567,15 +759,20 @@ function applyLang(){
   try{localStorage.setItem("profile-lang",lang);}catch(e){}
 }
 function updateCrumb(){
+  if(current==="recruiter"){
+    document.getElementById("crumb").textContent=(lang==="ar")?"عرض مسؤول التوظيف":"Recruiter View";
+    return;
+  }
   var t=TABS.find(function(x){return x.id===current;});
   document.getElementById("crumb").textContent=t?t[lang]:"";
 }
 function show(id){
-  if(!TABS.some(function(t){return t.id===id;})) id="dashboard";
+  if(id!=="recruiter"&&!TABS.some(function(t){return t.id===id;})) id="dashboard";
   current=id;
   TABS.forEach(function(t){
     document.getElementById("panel-"+t.id).classList.toggle("active",t.id===id);
   });
+  document.getElementById("panel-recruiter").classList.toggle("active",id==="recruiter");
   document.querySelectorAll("[data-nav] button").forEach(function(b){
     b.setAttribute("aria-selected",b.dataset.tab===id?"true":"false");
   });
