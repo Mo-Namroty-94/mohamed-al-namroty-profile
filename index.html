@@ -328,6 +328,13 @@ a{color:#000}
 .logo-card span{color:var(--teal2);font-size:12.5px;font-weight:700}
 h3.logos-title{color:var(--navy);font-size:19px;margin:26px 0 4px}
 @media(max-width:560px){.logos-grid{grid-template-columns:repeat(2,1fr)}.logo-card img{width:64px;height:64px}}
+.home-link{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:9px 16px;border-radius:12px;background:var(--navy,#073b4c);color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;order:3}
+.home-link svg{width:18px;height:18px}
+#menuBtn{order:1}
+.topbar .crumb{order:2;flex:1;text-align:center;margin-inline-end:0}
+.topbar-break{order:4;flex-basis:100%;height:0}
+.topbar .tool-btn:not(#menuBtn){order:5}
+@media(max-width:560px){.home-link{padding:8px 11px;font-size:12.5px}.topbar .crumb{font-size:14px}}
 </style>
 </head>
 <body>
@@ -348,6 +355,11 @@ h3.logos-title{color:var(--navy);font-size:19px;margin:26px 0 4px}
 <div class="main">
   <div class="topbar">
     <span class="crumb" id="crumb"></span>
+    <a class="home-link" href="https://mo-namroty-94.github.io/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
+      <span data-ar="العودة للموقع الرئيسي" data-en="Back to Main Website">العودة للموقع الرئيسي</span>
+    </a>
+    <span class="topbar-break" aria-hidden="true"></span>
     <button class="tool-btn" id="menuBtn" type="button" aria-label="Menu / القائمة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <span data-ar="القائمة" data-en="Menu">القائمة</span>
